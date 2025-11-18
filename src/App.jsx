@@ -1,0 +1,46 @@
+
+import React, { useState, useEffect } from 'react'
+import Navbar from './components/Navbar/Navbar'
+import { Route, Routes } from 'react-router-dom'
+import Home from './pages/Home/Home'
+import Cart from './pages/Cart/Cart'
+import PlaceOrder from './pages/PlaceOrder/PlaceOrder'
+import Footer from './components/Footer/Footer'
+import LoginPopup from './components/LoginPopup/LoginPopup'
+
+const App = () => {
+  const [showLogin, setShowLogin] = useState(false);
+  const [user, setUser] = useState(null);
+
+  // App start aagumbodhu localStorage la irundhu user load pannudhu
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const name = localStorage.getItem("userName");
+    if (token && name) {
+      setUser({ name });
+    }
+  }, []);
+
+  return (
+    <>
+      {showLogin && <LoginPopup setShowLogin={setShowLogin} setUser={setUser} />}
+      <div className='app'>
+        <Navbar setShowLogin={setShowLogin} user={user} setUser={setUser} />
+        
+        <Routes>
+          {/* Home Page */}
+          <Route path='/' element={<Home />} />
+
+          {/* Cart Page */}
+          <Route path='/cart' element={<Cart setShowLogin={setShowLogin} />} />
+
+          {/* Place Order Page → Delivery form + Payment Success */}
+          <Route path='/order' element={<PlaceOrder />} />
+        </Routes>
+      </div>
+      <Footer />
+    </>
+  )
+}
+
+export default App
